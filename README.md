@@ -1,73 +1,145 @@
-# React + TypeScript + Vite
+# Jelly Portfolio Site
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A personal portfolio website built with React, TypeScript, and Vite.
 
-Currently, two official plugins are available:
+This project presents Jelly Misa Latoy's professional profile as a Registered Psychometrician, including experience, skills, credentials, education, references, and contact details.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
 
-## React Compiler
+- React 19
+- TypeScript
+- Vite
+- Tailwind CSS v4
+- Lucide icons
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the ESLint configuration
+- Hero section with profile image and quote
+- About section with core value highlights
+- Experience timeline/cards
+- Skills showcase
+- Credentials and education
+- References and contact section
+- Smooth reveal animations and preloader
+- Mobile navigation and responsive layout
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Project Structure
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```text
+.
+|- public/
+|- src/
+|  |- components/
+|  |  |- sections/
+|  |  |  |- AboutSection.tsx
+|  |  |  |- ContactSection.tsx
+|  |  |  |- CredentialsSection.tsx
+|  |  |  |- EducationSection.tsx
+|  |  |  |- ExperienceSection.tsx
+|  |  |  |- HeroSection.tsx
+|  |  |  |- ReferencesSection.tsx
+|  |  |  |- SkillsSection.tsx
+|  |  |- ui/
+|  |- data/
+|  |  |- portfolio-content.js
+|  |- image/
+|  |- App.tsx
+|  |- index.css
+|  |- main.tsx
+|- package.json
+|- vite.config.ts
+|- README.md
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Getting Started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Prerequisites
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Node.js 18+ (recommended latest LTS)
+- npm
+
+### Install Dependencies
+
+```bash
+npm install
 ```
+
+### Start Development Server
+
+```bash
+npm run dev
+```
+
+### Build for Production
+
+```bash
+npm run build
+```
+
+### Preview Production Build
+
+```bash
+npm run preview
+```
+
+### Lint
+
+```bash
+npm run lint
+```
+
+## How to Update Portfolio Content
+
+Most of the portfolio text/content is centralized in:
+
+- `src/data/portfolio-content.js`
+
+You can update:
+
+- Hero details (name, field, quote, summary)
+- About section values
+- Experience entries
+- Skills list
+- Licenses/credentials
+- Education history
+- References
+- Contact details and social links
+
+## Section Order
+
+Sections are rendered in `src/App.tsx` in this order:
+
+1. Hero
+2. About
+3. Experience
+4. Skills
+5. Credentials
+6. Education
+7. References
+8. Contact
+
+## Styling Notes
+
+- Global styles and theme variables are defined in `src/index.css`.
+- Component-level layout and utility classes are in each section file under `src/components/sections`.
+
+## Deployment
+
+Any static hosting provider that supports Vite output can be used.
+
+General process:
+
+1. Run `npm run build`.
+2. Deploy the generated `dist/` folder.
+
+Popular options:
+
+- Vercel
+- Netlify
+- GitHub Pages
+
+## Maintenance Tips
+
+- Keep `portfolio-content.js` as the single source of truth for content.
+- Re-check responsive behavior after changing long text fields (especially quote, headings, and role titles).
+- Run `npm run lint` before publishing updates.
